@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Viaje 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EBEAE5;
+  --card:#FFFFFF;
+  --ink:#1A1A18;
+  --ink-soft:#75746C;
+  --line:#E4E3DC;
+  --ams:#B05E2E;
+  --ams-t:#F3E5D9;
+  --fla:#3E7168;
+  --fla-t:#E0EBE8;
+  --bru:#A64D6D;
+  --bru-t:#F2E2E8;
+  --dark:#191918;
+  --ok:#3E7168;
+  --r:22px;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --disp:"Space Grotesk","Instrument Sans",system-ui,sans-serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow:0 10px 30px rgba(26,26,24,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.55;font-size:15.5px;padding-bottom:112px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* ---------- Cabecera ---------- */
+header{padding:22px 0 6px}
+.hero{background:var(--card);border-radius:calc(var(--r) + 4px);box-shadow:var(--shadow);padding:26px 22px 22px}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(28px,7vw,44px);line-height:1.04;letter-spacing:-.02em}
+h1 .dot{color:var(--bru)}
+.meta-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.meta-pills span{font-size:12.5px;font-weight:500;color:var(--ink);background:var(--bg);border-radius:999px;padding:6px 13px}
+.route-strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink-soft)}
+.route-strip .stn{border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--ink)}
+.route-strip .arr{color:#B9B8B0}
+
+main{padding-top:18px}
+section.panel{display:none}
+section.panel.active{display:block;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.panel.active{animation:none}}
+
+h2.panel-title{font-family:var(--disp);font-weight:700;font-size:26px;letter-spacing:-.01em;margin-bottom:4px}
+h2.panel-title::after{content:".";color:var(--ink-soft)}
+p.panel-sub{color:var(--ink-soft);font-size:13.5px;margin-bottom:20px;max-width:56ch}
+
+/* ---------- Línea de ruta / itinerario ---------- */
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:10px;top:10px;bottom:10px;width:2px;border-radius:1px;
+  background:linear-gradient(to bottom,var(--ams) 0%,var(--ams) 46%,var(--fla) 46%,var(--fla) 74%,var(--bru) 74%,var(--bru) 100%);opacity:.5}
+.day{position:relative;margin-bottom:14px}
+.day::before{content:"";position:absolute;left:-25px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--dot,var(--ink))}
+.day-card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.day-head{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;padding:17px 18px;cursor:pointer;text-align:left;font-family:var(--sans)}
+.day-head:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:var(--r)}
+.day-date{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dot,var(--ink));white-space:nowrap}
+.day-title{font-family:var(--disp);font-weight:700;font-size:16.5px;line-height:1.2;color:var(--ink);margin-top:2px}
+.day-city{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.chev{margin-left:auto;color:#B9B8B0;transition:transform .2s;flex-shrink:0;font-size:13px}
+.day.open .chev{transform:rotate(180deg)}
+.day-body{display:none;padding:0 18px 18px}
+.day.open .day-body{display:block}
+.slot{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #F0EFEA}
+.slot:last-child{border-bottom:0}
+.slot time{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--dot,var(--ink));padding-top:2px}
+.slot h4{font-family:var(--sans);font-size:14.5px;font-weight:600;margin-bottom:2px}
+.slot p{font-size:13.5px;color:var(--ink-soft)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.02em;padding:4px 11px;border-radius:999px;margin-top:6px;margin-right:5px}
+.tag.book{background:var(--ams-t);color:var(--ams)}
+.tag.free{background:var(--fla-t);color:var(--fla)}
+.tag.tip{background:#EBEAE5;color:var(--ink-soft)}
+.day-note{background:#F7F6F2;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--ink-soft);margin-top:14px}
+.day-note strong{color:var(--ink);font-weight:600}
+
+/* ---------- Tarjetas genéricas ---------- */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:14px}
+.card h3{font-family:var(--disp);font-weight:700;font-size:16.5px;margin-bottom:10px;display:flex;align-items:center;gap:9px;letter-spacing:-.01em}
+.chip{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.chip.ams{background:var(--ams-t);color:var(--ams)}
+.chip.fla{background:var(--fla-t);color:var(--fla)}
+.chip.bru{background:var(--bru-t);color:var(--bru)}
+.chip.rail{background:#EBEAE5;color:var(--ink)}
+.card ul{list-style:none}
+.card li{padding:9px 0;border-bottom:1px solid #F0EFEA;font-size:14px}
+.card li:last-child{border-bottom:0}
+.card li strong{font-weight:600}
+.card li .sub{display:block;font-size:12.5px;color:var(--ink-soft)}
+.price{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+
+/* ---------- Checklist ---------- */
+.check-status{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+.check-item{display:flex;align-items:flex-start;gap:12px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:13px 14px;margin-bottom:9px}
+.check-item.done{opacity:.5}
+.check-item.done .ct{text-decoration:line-through}
+.check-box{width:23px;height:23px;border-radius:999px;border:1.5px solid #C9C8C0;background:#fff;cursor:pointer;flex-shrink:0;margin-top:1px;display:grid;place-items:center;font-size:12px;color:#fff}
+.check-item.done .check-box{background:var(--ok);border-color:var(--ok)}
+.check-box:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ct{font-size:14px;font-weight:600;flex:1}
+.ct .sub{display:block;font-weight:400;font-size:12.5px;color:var(--ink-soft)}
+.del{background:none;border:0;color:#C9C8C0;font-size:15px;cursor:pointer;padding:2px 4px}
+.del:hover{color:var(--bru)}
+.add-row{display:flex;gap:8px;margin-top:16px}
+.add-row input{flex:1;border:1px solid var(--line);border-radius:999px;padding:12px 17px;font-family:var(--sans);font-size:14px;background:#fff}
+.add-row input:focus{outline:2px solid var(--ink);border-color:var(--ink)}
+.add-row button{background:var(--dark);color:#fff;border:0;border-radius:999px;font-family:var(--sans);font-weight:600;font-size:14px;padding:0 20px;cursor:pointer}
+.storage-note{font-size:12px;color:var(--ink-soft);margin-top:14px;padding:12px 14px;background:#F7F6F2;border-radius:14px}
+.err{color:var(--ams);font-size:12.5px;margin-top:8px;display:none}
+
+/* ---------- Mapas ---------- */
+.biglink{display:flex;align-items:center;gap:14px;background:var(--dark);color:#fff;border-radius:var(--r);padding:18px 18px;text-decoration:none;margin-bottom:16px;box-shadow:0 12px 32px rgba(26,26,24,.18)}
+.biglink .ic{font-size:24px}
+.biglink strong{display:block;font-family:var(--disp);font-size:15.5px;font-weight:700}
+.biglink span.s{display:block;font-size:12.5px;color:#B9B8B0;margin-top:2px}
+.maprow{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.maprow a{color:var(--ink);text-decoration:none;font-size:11.5px;font-weight:600;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:6px 13px;flex-shrink:0}
+.maprow a:active{background:var(--dark);color:#fff;border-color:var(--dark)}
+
+/* ---------- Nav flotante ---------- */
+nav.tabs{position:fixed;bottom:14px;left:0;right:0;z-index:50;padding:0 14px;pointer-events:none}
+nav.tabs .pill{pointer-events:auto;max-width:560px;margin:0 auto;background:var(--dark);border-radius:999px;box-shadow:0 14px 38px rgba(26,26,24,.32);display:flex;gap:2px;padding:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom) * .4)}
+nav.tabs button{flex:1;background:transparent;border:0;color:#9C9B93;font-family:var(--sans);font-weight:600;font-size:10px;padding:8px 0 7px;border-radius:999px;cursor:pointer;letter-spacing:.02em}
+nav.tabs button .ic{display:block;font-size:16px;margin-bottom:1px}
+nav.tabs button.active{background:#fff;color:var(--dark)}
+nav.tabs button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker">9 — 16 agosto 2026 · 4 viajeros · en transporte público</div>
+      <h1>Ámsterdam, Gante<br>&amp; Bruselas<span class="dot">.</span></h1>
+      <div class="meta-pills">
+        <span>🏨 Volkshotel · 9–12</span>
+        <span>🏠 Loft de Kit Teng, Gante · 12–14</span>
+        <span>🏢 Appart'City Midi · 14–16</span>
+        <span>🌸 Tapiz de Flores · 13–16</span>
+      </div>
+      <div class="route-strip" aria-label="Ruta del viaje">
+        <span class="stn">CRL</span><span class="arr">→</span>
+        <span class="stn">AMS</span><span class="arr">→</span>
+        <span class="stn">ANT</span><span class="arr">→</span>
+        <span class="stn">GNT</span><span class="arr">→</span>
+        <span class="stn">BRU</span><span class="arr">→</span>
+        <span class="stn">CRL</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= ITINERARIO ================= -->
+<section class="panel active" id="p-itinerario">
+  <h2 class="panel-title">El plan</h2>
+  <p class="panel-sub">Toca cada día para desplegarlo. Teja = Países Bajos · Verde = Flandes · Rosa = Bruselas.</p>
+
+  <div class="timeline">
+
+    <!-- DÍA 1 -->
+    <article class="day" style="--dot:var(--ams)">
+      <div class="day-card">
+        <button class="day-head" aria-expanded="false">
+          <span>
+            <span class="day-date">Dom 9 ago</span>
+            <span class="day-title" style="display:block">Llegada y traslado a Ámsterdam</span>
+            <span class="day-city" style="display:block">Charleroi → Bruselas → Ámsterdam</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <div class="slot"><time>15:35</time><div><h4>Aterrizaje en Charleroi</h4><p>Recogida de equipaje y salida hacia la parada de bus (sigue las señales "Bus Brussels").</p></div></div>
+          <div class="slot"><time>16:30</time><div><h4>Bus Flibco → Bruselas-Midi</h4><p>~60 min. Salen cada 30 min aprox. Comprad billete online con antelación (más barato) para un bus a partir de las 16:30, por si el equipaje tarda.</p><span class="tag book">Reservar online</span></div></div>
+          <div class="slot"><time>17:45</time><div><h4>Tren Bruselas-Midi → Ámsterdam Centraal</h4><p>IC directo ~2h50, sin reserva de asiento (precio fijo, comprad con antelación en SNCB International o NS International). Alternativa: Eurostar, 1h52 pero con reserva obligatoria y más caro.</p><span class="tag book">Comprar antes</span></div></div>
+          <div class="slot"><time>~20:45</time><div><h4>Metro a Wibautstraat</h4><p>Desde Centraal, metro 51/53/54 (5 min). El Volkshotel está literalmente encima de la salida del metro Wibautstraat. Pagad con tarjeta contactless (OVpay): check-in y check-out en los tornos.</p></div></div>
+          <div class="slot"><time>21:30</time><div><h4>Cena sin moverse: Canvas</h4><p>El restaurante-bar de la planta 7 del propio Volkshotel, con vistas panorámicas de la ciudad. Cocina hasta tarde. Plan perfecto para el día de viaje.</p></div></div>
+          <div class="day-note"><strong>Colchón horario:</strong> si el vuelo se retrasa, los trenes IC a Ámsterdam salen aprox. cada hora hasta ~19:00 desde Midi; el último llega pasadas las 22:00. No cortéis la conexión demasiado justa.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DÍA 2 -->
+    <article class="day" style="--dot:var(--ams)">
+      <div class="day-card">
+        <button class="day-head" aria-expanded="false">
+          <span>
+            <span class="day-date">Lun 10 ago</span>
+            <span class="day-title" style="display:block">Ámsterdam clásico: Rijksmuseum + canales</span>
+            <span class="day-city" style="display:block">Museumplein · De Pijp · Jordaan</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <div class="slot"><time>09:00</time><div><h4>Rijksmuseum (primera franja)</h4><p>3 horas bien invertidas: Galería de Honor (La ronda de noche de Rembrandt, Vermeer), casas de muñecas, pabellón asiático. Adultos €23,50 · el viajero de 17 años entra gratis pero también necesita ticket reservado. Franja horaria obligatoria: reservad YA online.</p><span class="tag book">Reservar ya</span><span class="tag tip">Tranvía 12 desde Wibautstraat</span></div></div>
+          <div class="slot"><time>12:30</time><div><h4>Museumplein + Vondelpark</h4><p>Foto en el estanque del Museumplein y picnic o terraza en el Vondelpark, el parque más querido de la ciudad.</p><span class="tag free">Gratis</span></div></div>
+          <div class="slot"><time>14:30</time><div><h4>De Pijp: Albert Cuypmarkt</h4><p>Mercado callejero (lu–sá hasta ~17:00). Parada obligatoria: stroopwafel recién hecho en Rudi's Original Stroopwafels. Es vuestro barrio: está a 15 min andando del hotel.</p></div></div>
+          <div class="slot"><time>16:30</time><div><h4>Bloemenmarkt → 9 Straatjes → Jordaan</h4><p>Mercado flotante de flores, luego las nueve callecitas de tiendas entre canales y el Jordaan. Merienda: tarta de manzana de Winkel 43 (Noordermarkt).</p></div></div>
+          <div class="slot"><time>19:30</time><div><h4>Crucero por los canales al atardecer</h4><p>La mejor luz del día. Opciones: barcos pequeños tipo Those Dam Boat Guys o Flagship (más cercano y divertido, ~€25–30) o las navieras grandes desde Centraal (~€16–20). 1 hora. Reservad la del atardecer, se llenan en agosto.</p><span class="tag book">Reservar</span></div></div>
+          <div class="slot"><time>21:00</time><div><h4>Cena: Foodhallen</h4><p>Mercado gastronómico cubierto en Oud-West: cada uno pide de un puesto distinto (bitterballen, dim sum, tacos…). Ideal para grupo con gustos variados.</p></div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DÍA 3 -->
+    <article class="day" style="--dot:var(--ams)">
+      <div class="day-card">
+        <button class="day-head" aria-expanded="false">
+          <span>
+            <span class="day-date">Mar 11 ago</span>
+            <span class="day-title" style="display:block">Waterland en bici: Marken y Volendam sin masas</span>
+            <span class="day-city" style="display:block">Noord · Durgerdam · Marken · Volendam</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <div class="slot"><time>09:00</time><div><h4>Ferry gratuito a Noord</h4><p>Detrás de Centraal, ferry Buiksloterweg (gratis, sale cada pocos minutos, admite bicis). Cumple dos deseos de la lista de golpe: pasar a Noord y hacerlo en bici.</p><span class="tag free">Gratis</span></div></div>
+          <div class="slot"><time>09:30</time><div><h4>Alquiler de bicis</h4><p>MacBike o A-Bike junto a Centraal (~€12–16/día). Coged las bicis antes de cruzar o alquilad en Noord. Ruta llana y señalizada todo el día.</p><span class="tag book">Reservar 4 bicis</span></div></div>
+          <div class="slot"><time>10:00</time><div><h4>Ruta Waterland: la Holanda de verdad</h4><p>Nieuwendam → Durgerdam (pueblo de postal sobre el dique) → Uitdam → dique-carretera hasta Marken (~18–20 km, 1h45 tranquilos). Casas de madera verde, puerto, cero autobuses turísticos por el camino. El trayecto es la joya, y es todo vuestro.</p></div></div>
+          <div class="slot"><time>13:00</time><div><h4>Marken: puerto y comida</h4><p>Pescado frito o kibbeling en el puerto. El pueblo entre semana está tranquilo salvo el mediodía en el centro; las callejuelas traseras, vacías.</p></div></div>
+          <div class="slot"><time>14:30</time><div><h4>Barco Marken Express → Volendam</h4><p>~30 min de travesía por el Markermeer, admite bicis (suplemento). Volendam sí es el punto más turístico del día: paseo por el dique, anguila ahumada para valientes, y salida.</p><span class="tag tip">~€15 p/p aprox</span></div></div>
+          <div class="slot"><time>16:00</time><div><h4>Vuelta en bici por Monnickendam y Broek in Waterland</h4><p>Monnickendam (puerto precioso, sin turistas) → Broek in Waterland (el pueblo más bonito que nadie visita) → ferry de vuelta. ~20 km. Total del día: ~40 km llanos.</p></div></div>
+          <div class="slot"><time>19:00</time><div><h4>Noche en Noord</h4><p>Devolved bicis y volved a cruzar: cena en Pllek (playa urbana en NDSM, ferry gratuito desde Centraal) o subid al mirador A'DAM Lookout con el columpio sobre el vacío.</p></div></div>
+          <div class="day-note"><strong>Plan B sin bici (o si llueve):</strong> Amsterdam &amp; Region Travel Ticket de 1 día (~€21) y bus 316 desde Centraal a Volendam + bus 315 a Marken. <strong>¿Y Zaanse Schans?</strong> Solo merece la pena a las 9:00, antes de que lleguen los tours (10:30). Si os apetecen los molinos, cambiad la mañana: tren a Zaandijk Zaanse Schans (17 min), molinos a primera hora, y Waterland por la tarde en versión corta. No intentéis las tres cosas.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DÍA 4 -->
+    <article class="day" style="--dot:var(--fla)">
+      <div class="day-card">
+        <button class="day-head" aria-expanded="false">
+          <span>
+            <span class="day-date">Mié 12 ago</span>
+            <span class="day-title" style="display:block">Rumbo sur con escala en Amberes</span>
+            <span class="day-city" style="display:block">Ámsterdam → Amberes → Gante</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <div class="slot"><time>09:00</time><div><h4>Última mañana: Begijnhof y centro histórico</h4><p>Begijnhof (patio secreto, gratis), Oude Kerk y el barrio rojo de día (otra cara), o lo que quedara pendiente. Maletas listas: checkout a las 12:00.</p></div></div>
+          <div class="slot"><time>12:30</time><div><h4>Tren Ámsterdam → Amberes</h4><p>IC directo ~2h, sin reserva. Llegada a Antwerpen-Centraal: la estación más espectacular de Europa, ya es monumento en sí misma. Dejad las maletas en las consignas de la propia estación.</p><span class="tag book">Billete con antelación</span></div></div>
+          <div class="slot"><time>15:00</time><div><h4>Amberes exprés (3 h)</h4><p>Meir (calle comercial) → Catedral de Nuestra Señora (Rubens, €12 aprox) → Grote Markt y fuente de Brabo → cucurucho de patatas en Frites Atelier. Todo a 20 min a pie de la estación.</p></div></div>
+          <div class="slot"><time>18:15</time><div><h4>Tren Amberes → Gante</h4><p>~50 min, salen cada ~30 min. Llegada a Gent-Sint-Pieters; tranvía 1 al centro (10 min) o taxi con las maletas.</p></div></div>
+          <div class="slot"><time>19:30</time><div><h4>Check-in en el loft de Kit Teng</h4><p>Llegada autónoma con cerradura de teclado, entre 15:00 y 21:00 — vais con margen, pero no os retraséis más allá de las 21:00. El loft está en un tercer piso, a 15 min andando del centro, en zona tranquila junto al agua. Tiene aire acondicionado (regalo en agosto), cocina completa y lavadora.</p><span class="tag tip">Código: pedidlo a Kit Teng</span></div></div>
+          <div class="slot"><time>20:45</time><div><h4>Cena en el Patershol</h4><p>El barrio medieval de callejuelas empedradas es la zona de restaurantes de Gante. Primer vistazo nocturno a Graslei iluminado: Gante de noche es otro nivel.</p></div></div>
+          <div class="day-note"><strong>Si la escala no apetece</strong> (día de maletas): tren directo Ámsterdam → Bruselas → Gante y llegáis a las 17:00 con calma. <strong>Truco del loft:</strong> tiene lavadora — poned una lavadora esta noche y viajad la segunda mitad del viaje con ropa limpia. Permite ir con maletas más pequeñas.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DÍA 5 -->
+    <article class="day" style="--dot:var(--fla)">
+      <div class="day-card">
+        <button class="day-head" aria-expanded="false">
+          <span>
+            <span class="day-date">Jue 13 ago</span>
+            <span class="day-title" style="display:block">Brujas, la ciudad-postal</span>
+            <span class="day-city" style="display:block">Excursión desde Gante (25 min de tren)</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <div class="slot"><time>08:45</time><div><h4>Tren Gante → Brujas</h4><p>25–28 min, varios trenes por hora, sin reserva. Llegar pronto es la clave en agosto: a las 9:30 Brujas es vuestra; a las 12:00, del mundo entero.</p></div></div>
+          <div class="slot"><time>09:30</time><div><h4>Markt + Belfort</h4><p>La plaza mayor con las casas gremiales. Subir los 366 escalones del campanario (franja horaria online, ~€15) da la mejor vista de Flandes.</p><span class="tag book">Franja online</span></div></div>
+          <div class="slot"><time>11:00</time><div><h4>Barco por los canales</h4><p>30 min, ~€12, salen constantemente de varios embarcaderos. La foto de Rozenhoedkaai justo antes o después.</p></div></div>
+          <div class="slot"><time>12:30</time><div><h4>Burg, chocolate y comida</h4><p>Plaza del Burg y Basílica de la Santa Sangre → chocolate artesano en Dumon → comida informal: frituras junto al Markt o That's Toast para algo distinto.</p></div></div>
+          <div class="slot"><time>15:00</time><div><h4>Begijnhof + Minnewater + De Halve Maan</h4><p>La zona sur es la más serena: beaterio, lago del amor, y remate en la cervecería De Halve Maan (tour ~€16 con cerveza, o solo una Brugse Zot en el patio).</p></div></div>
+          <div class="slot"><time>18:30</time><div><h4>Vuelta a Gante</h4><p>Cena tranquila y paseo: el plan de iluminación nocturna de Gante es famoso — Gravensteen y las torres iluminadas desde el puente de San Miguel.</p></div></div>
+          <div class="day-note"><strong>Truco anti-aglomeración:</strong> haced el circuito clásico (Markt–canales) por la mañana y dejad para después de las 15:00 las zonas del sur, que se vacían cuando los cruceristas se van.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DÍA 6 -->
+    <article class="day" style="--dot:var(--fla)">
+      <div class="day-card">
+        <button class="day-head" aria-expanded="false">
+          <span>
+            <span class="day-date">Vie 14 ago</span>
+            <span class="day-title" style="display:block">Gante a fondo → Bruselas y la Alfombra de Flores</span>
+            <span class="day-city" style="display:block">Gante → Bruselas · checkout 11:00</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <div class="slot"><time>08:30</time><div><h4>Desayuno y maletas listas</h4><p>Ojo: la salida del loft es <strong>antes de las 11:00</strong> (no a las 12:00). Desayunad en el loft y dejad las maletas hechas antes de salir.</p><span class="tag tip">Checkout 11:00</span></div></div>
+          <div class="slot"><time>09:00</time><div><h4>Catedral de San Bavón</h4><p>La Adoración del Cordero Místico de los hermanos Van Eyck, la obra más robada de la historia del arte. Entrada con realidad aumentada ~€16, reservad la franja de las 9:00.</p><span class="tag book">Reservar 9:00</span></div></div>
+          <div class="slot"><time>10:30</time><div><h4>Vuelta al loft: checkout y maletas</h4><p>Dos opciones: (a) preguntad a Kit Teng si podéis dejar las maletas en el loft hasta mediodía — el anuncio dice que ofrecen servicios extra bajo petición y responde en menos de una hora; (b) plan B: consignas en la estación Gent-Sint-Pieters de camino a Bruselas.</p><span class="tag book">Preguntar a Kit Teng</span></div></div>
+          <div class="slot"><time>11:15</time><div><h4>Gravensteen</h4><p>El castillo de los Condes, con una audioguía (del cómico Wouter Deprez) que es medio visita, medio monólogo. ~€13. Vistas desde las almenas.</p><span class="tag book">Online mejor</span></div></div>
+          <div class="slot"><time>12:45</time><div><h4>Graslei, Korenlei, graffiti y comida</h4><p>Los muelles medievales, la calle del graffiti (Werregarenstraat) y cuberdons (los conos morados). Comida: Balls &amp; Glory (albóndigas rellenas) o Holy Food Market (mercado gastro en una capilla del s. XVI).</p></div></div>
+          <div class="slot"><time>14:45</time><div><h4>Recoger maletas + tren Gante → Bruselas</h4><p>~35 min a Bruselas-Midi. Check-in en el Appart'City (5 min a pie de la estación, Rue Rossini 38): apartamentos con cocina, mismo formato que Gante. Dejad las cosas y al centro: 2 paradas de metro o 15–20 min andando.</p></div></div>
+          <div class="slot"><time>17:00</time><div><h4>Grand Place: Tapiz de Flores 2026</h4><p>Inaugurada ayer: 1.680 m² de dalias y begonias recreando La Gran Ola de Hokusai. Acceso a pie de calle gratis. Para la vista panorámica: balcón del Ayuntamiento (~€7–8, se agota — reservad ya online) o mesa junto a la ventana en Le Roy d'Espagne.</p><span class="tag book">Balcón: reservar YA</span><span class="tag free">A pie de calle gratis</span></div></div>
+          <div class="slot"><time>19:00</time><div><h4>Manneken Pis + Galerías Saint-Hubert + cena</h4><p>El clásico decepcionante-pero-obligatorio, las galerías comerciales más elegantes de Europa, y cena cerca de Sainte-Catherine.</p></div></div>
+          <div class="slot"><time>21:00</time><div><h4>Espectáculo de luz y sonido</h4><p>Sobre la Grand Place, del 13 al 16 de agosto, cada media hora entre 21:00 y 23:00. Gratis. La plaza iluminada con la alfombra es el gran momento del viaje.</p><span class="tag free">Gratis</span></div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DÍA 7 -->
+    <article class="day" style="--dot:var(--bru)">
+      <div class="day-card">
+        <button class="day-head" aria-expanded="false">
+          <span>
+            <span class="day-date">Sáb 15 ago</span>
+            <span class="day-title" style="display:block">Bruselas completa</span>
+            <span class="day-city" style="display:block">Centro · Sablon · Atomium</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <div class="slot"><time>08:30</time><div><h4>La alfombra sin gente</h4><p>El 15 de agosto es festivo en Bélgica y la Grand Place estará a reventar desde media mañana. Madrugad: entre 8:00 y 10:00, luz suave y sitio para fotos.</p><span class="tag tip">Festivo: madrugad</span></div></div>
+          <div class="slot"><time>10:00</time><div><h4>Monte de las Artes + Sablon</h4><p>Vistas del centro desde el Mont des Arts, y ruta del chocolate en el Sablon: Pierre Marcolini y Wittamer. El mejor gofre: Maison Dandoy (el de Lieja, sin toppings).</p></div></div>
+          <div class="slot"><time>12:00</time><div><h4>Marolles + ascensor del Palacio de Justicia</h4><p>Barrio popular, mercadillo de Jeu de Balle (mañanas) y el ascensor panorámico gratuito. Comida: Noordzee/Mer du Nord — marisco de pie en la calle, institución local (Sainte-Catherine).</p><span class="tag free">Ascensor gratis</span></div></div>
+          <div class="slot"><time>15:00</time><div><h4>Atomium + Mini-Europe</h4><p>Metro línea 6 hasta Heysel. El Atomium por dentro (~€16–17) es opcional; por fuera, imprescindible. En Mini-Europe está la versión en miniatura 1:25 de la alfombra de este año. Alternativa si no apetece: Parlamento Europeo (Parlamentarium, gratis) + parque del Cincuentenario.</p></div></div>
+          <div class="slot"><time>19:30</time><div><h4>Última noche</h4><p>Cena belga: Fin de Siècle (raciones enormes, sin reservas, id pronto) o los mejillones de Chez Léon (turístico pero cumple). Después, Delirium Café (más de 2.000 cervezas) o las terrazas de Saint-Géry. Último vistazo a la alfombra iluminada a las 22:00.</p></div></div>
+          <div class="day-note"><strong>Ojo, festivo:</strong> muchas tiendas cerradas y transporte con horario de domingo. Los museos y lo turístico abren con normalidad. <strong>Aprovechad la cocina del Appart'City</strong> para el desayuno madrugador: comprad algo el viernes en el centro (Carrefour Express; los propios huéspedes desaconsejan el Lidl más cercano al hotel).</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DÍA 8 -->
+    <article class="day" style="--dot:var(--bru)">
+      <div class="day-card">
+        <button class="day-head" aria-expanded="false">
+          <span>
+            <span class="day-date">Dom 16 ago</span>
+            <span class="day-title" style="display:block">Regreso</span>
+            <span class="day-city" style="display:block">Bruselas → Charleroi → casa</span>
+          </span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <div class="slot"><time>06:40</time><div><h4>Salida del Appart'City</h4><p>5 minutos andando hasta Bruselas-Midi. Desayuno rápido en el apartamento (cocina propia: dejadlo comprado). Recepción 24 h para el checkout.</p></div></div>
+          <div class="slot"><time>07:00</time><div><h4>Bus Flibco Midi → Charleroi</h4><p>Reservad el de las 7:00 (o 7:30 como máximo). ~60 min de trayecto. Domingo temprano: sin tráfico.</p><span class="tag book">Reservar</span></div></div>
+          <div class="slot"><time>08:15</time><div><h4>Aeropuerto de Charleroi</h4><p>Facturación y seguridad con 2h30 de margen.</p></div></div>
+          <div class="slot"><time>10:50</time><div><h4>Despegue ✈</h4><p>Hasta la próxima. Tot ziens!</p></div></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= TRANSPORTE ================= -->
+<section class="panel" id="p-transporte">
+  <h2 class="panel-title">Moverse</h2>
+  <p class="panel-sub">Lo que os conviene en cada tramo, y las tres bases confirmadas.</p>
+
+  <div class="card">
+    <h3><span class="chip rail">🎫</span> Dónde comprar cada cosa (webs oficiales)</h3>
+    <ul>
+      <li class="maprow"><span><strong>Bus Flibco</strong><span class="sub">Charleroi ↔ Bruselas-Midi · ida 9 ago y vuelta 16 ago</span></span><a href="https://www.flibco.com" target="_blank" rel="noopener">Comprar ↗</a></li>
+      <li class="maprow"><span><strong>SNCB International</strong><span class="sub">Tren Bruselas → Ámsterdam (día 9) y Ámsterdam → Amberes/Gante (día 12)</span></span><a href="https://www.b-europe.com" target="_blank" rel="noopener">Comprar ↗</a></li>
+      <li class="maprow"><span><strong>NS International</strong><span class="sub">Alternativa neerlandesa para los mismos trenes: comparad precio</span></span><a href="https://www.nsinternational.nl" target="_blank" rel="noopener">Comprar ↗</a></li>
+      <li class="maprow"><span><strong>Eurostar</strong><span class="sub">Solo si aparece barato para el día 9 (1h52, con reserva)</span></span><a href="https://www.eurostar.com" target="_blank" rel="noopener">Comprar ↗</a></li>
+      <li class="maprow"><span><strong>SNCB / Belgian Train</strong><span class="sub">Trenes dentro de Bélgica (Gante–Brujas, Gante–Bruselas) · también app</span></span><a href="https://www.belgiantrain.be" target="_blank" rel="noopener">Comprar ↗</a></li>
+      <li class="maprow"><span><strong>GVB Ámsterdam</strong><span class="sub">Pases 24/48/72 h y Amsterdam &amp; Region Travel Ticket (plan B del día 11)</span></span><a href="https://www.gvb.nl" target="_blank" rel="noopener">Comprar ↗</a></li>
+      <li class="maprow"><span><strong>Rijksmuseum</strong><span class="sub">4 entradas, lun 10 franja 9:00 · la de 17 años gratis pero se reserva</span></span><a href="https://www.rijksmuseum.nl/en/tickets" target="_blank" rel="noopener">Reservar ↗</a></li>
+      <li class="maprow"><span><strong>Flower Carpet Brussels</strong><span class="sub">Balcón del Ayuntamiento (~€7–8) · se agota, reservad YA</span></span><a href="https://www.flowercarpet.brussels" target="_blank" rel="noopener">Reservar ↗</a></li>
+      <li class="maprow"><span><strong>Musea Brugge</strong><span class="sub">Belfort de Brujas: franja horaria del jueves 13</span></span><a href="https://www.museabrugge.be" target="_blank" rel="noopener">Reservar ↗</a></li>
+      <li class="maprow"><span><strong>Catedral de San Bavón</strong><span class="sub">Cordero Místico con realidad aumentada · franja de las 9:00 del vie 14</span></span><a href="https://www.sintbaafskathedraal.be" target="_blank" rel="noopener">Reservar ↗</a></li>
+      <li class="maprow"><span><strong>Gravensteen (Historische Huizen Gent)</strong><span class="sub">Castillo de los Condes · vie 14</span></span><a href="https://historischehuizen.stad.gent" target="_blank" rel="noopener">Reservar ↗</a></li>
+      <li class="maprow"><span><strong>De Halve Maan</strong><span class="sub">Tour de la cervecería en Brujas (opcional)</span></span><a href="https://www.halvemaan.be" target="_blank" rel="noopener">Reservar ↗</a></li>
+      <li class="maprow"><span><strong>MacBike</strong><span class="sub">4 bicis para el martes 11 · también A-Bike</span></span><a href="https://www.macbike.nl" target="_blank" rel="noopener">Reservar ↗</a></li>
+      <li class="maprow"><span><strong>Marken Express</strong><span class="sub">Barco Marken → Volendam · horarios del último barco</span></span><a href="https://www.markenexpress.nl" target="_blank" rel="noopener">Ver ↗</a></li>
+      <li class="maprow"><span><strong>Flagship / Those Dam Boat Guys</strong><span class="sub">Crucero por canales al atardecer, lun 10</span></span><a href="https://flagship.amsterdam" target="_blank" rel="noopener">Reservar ↗</a></li>
+      <li class="maprow"><span><strong>A'DAM Lookout</strong><span class="sub">Mirador con columpio · martes por la noche</span></span><a href="https://www.adamlookout.com" target="_blank" rel="noopener">Reservar ↗</a></li>
+      <li class="maprow"><span><strong>Atomium</strong><span class="sub">Por dentro (opcional) + Mini-Europe · sáb 15</span></span><a href="https://www.atomium.be" target="_blank" rel="noopener">Reservar ↗</a></li>
+      <li class="maprow"><span><strong>Casa de Ana Frank</strong><span class="sub">Solo por si queda algo suelto para el 10–12 · sin entrada online no se entra</span></span><a href="https://www.annefrank.org" target="_blank" rel="noopener">Mirar ↗</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="chip rail">🏠 Bases</span> Vuestros alojamientos</h3>
+    <ul>
+      <li><strong>Volkshotel</strong> · Ámsterdam, 9–12 ago <span class="price">checkout 12:00</span><span class="sub">Wibautstraat 150. Encima del metro Wibautstraat (51/53/54, 5 min de Centraal). Restaurante Canvas en la planta 7 con vistas. Guardan maletas.</span></li>
+      <li><strong>Loft de Kit Teng</strong> · Gante, 12–14 ago <span class="price">check-in 15–21 h · checkout 11:00</span><span class="sub">Ático 3.ª planta, 15 min a pie del centro, zona tranquila junto al agua. Llegada autónoma con teclado. Aire acondicionado, cocina completa y LAVADORA. Superanfitrión, responde en &lt;1 h.</span></li>
+      <li><strong>Appart'City Confort Gare du Midi</strong> · Bruselas, 14–16 ago <span class="price">recepción 24 h</span><span class="sub">Rue Rossini 38, a 5 min a pie de la estación de Midi (bus a Charleroi). Apartamentos con cocina y lavavajillas. Al centro: 2 paradas de metro o 15–20 min a pie.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="chip ams">NL</span> Ámsterdam y alrededores</h3>
+    <ul>
+      <li><strong>OVpay (contactless)</strong> — la opción por defecto <span class="price">tarifa por viaje</span><span class="sub">Cada uno paga metro/tranvía/bus GVB y trenes NS acercando su propia tarjeta bancaria o móvil. Check-in al entrar Y check-out al salir, siempre. Sin colas ni apps.</span></li>
+      <li><strong>GVB 24/48/72 h</strong> — solo si hacéis muchos viajes urbanos <span class="price">~€9 / 15 / 21</span><span class="sub">Con vuestro plan (mucho a pie y en bici), probablemente OVpay salga igual o mejor. Calculad: cada viaje urbano ronda los €1,7–2.</span></li>
+      <li><strong>Amsterdam &amp; Region Travel Ticket 1 día</strong> — para el plan B en bus <span class="price">~€21</span><span class="sub">Solo si el día 11 vais a Volendam/Marken/Zaanse en bus (líneas EBS 316/315) en vez de en bici. Cubre también todo el transporte urbano ese día.</span></li>
+      <li><strong>Ferries a Noord</strong> <span class="price">gratis</span><span class="sub">Detrás de Centraal, cada pocos minutos, con bici incluida.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="chip rail">INT</span> Trenes internacionales</h3>
+    <ul>
+      <li><strong>Bruselas ↔ Ámsterdam (IC)</strong> <span class="price">desde ~€25–30 p/p</span><span class="sub">~2h50, sin reserva de asiento. Comprad ya en sncb-international o NS International: el precio sube al acercarse la fecha. El mismo billete sirve para el tramo con parada en Amberes del día 12 si lo compráis con esa ruta.</span></li>
+      <li><strong>Eurostar</strong> <span class="price">variable</span><span class="sub">1h52, reserva obligatoria. Solo compensa si aparece barato para el día 9.</span></li>
+      <li><strong>Bus Flibco Charleroi ↔ Bruselas-Midi</strong> <span class="price">~€10–18 p/p y trayecto</span><span class="sub">Reservad ida (día 9) y vuelta (día 16, bus de las 7:00) online cuanto antes.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="chip fla">BE</span> Bélgica: trenes SNCB</h3>
+    <ul>
+      <li><strong>Billetes punto a punto</strong> <span class="price">por distancia</span><span class="sub">Gante–Brujas i/v ~€15 p/p, Gante–Bruselas ~€10. Se compran en la app SNCB o máquinas, sin antelación necesaria (precio fijo). El antiguo bono multiviaje compartible se descatalogó en 2025.</span></li>
+      <li><strong>Viajero de 17 años</strong> <span class="price">tarifa joven</span><span class="sub">Los menores de 26 tienen tarifa reducida por trayecto (Youth Ticket) o el Go Pass 10 (~€53, 10 trayectos) si le salen ≥4–5 trayectos. Para vuestros 3–4 trayectos, el Youth Ticket suelto basta.</span></li>
+      <li><strong>Bruselas: STIB</strong> <span class="price">contactless por viaje</span><span class="sub">Igual que Ámsterdam: tarjeta bancaria en el validador, con tope de gasto diario. Metro/tranvía/bus.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="chip ams">🚲 Bici</span> Bicis</h3>
+    <ul>
+      <li><strong>Alquiler día completo</strong> <span class="price">~€12–16 p/p</span><span class="sub">MacBike (Centraal) o A-Bike. Reservad 4 con antelación para el martes 11. Candad SIEMPRE las dos cerraduras.</span></li>
+      <li><strong>Marken Express (barco Marken→Volendam)</strong> <span class="price">~€15 p/p + bici</span><span class="sub">Comprobad horario del último barco al planear la tarde.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= COMER ================= -->
+<section class="panel" id="p-comer">
+  <h2 class="panel-title">Comer</h2>
+  <p class="panel-sub">Seleccionado para 4 personas y presupuesto sensato. En agosto, reservad las cenas de Gante y Brujas. Recordad: en Gante y Bruselas tenéis cocina propia — desayunos caseros y algún gasto menos.</p>
+
+  <div class="card">
+    <h3><span class="chip ams">AMS</span> Ámsterdam</h3>
+    <ul>
+      <li><strong>Canvas (Volkshotel, planta 7)</strong><span class="sub">Vuestra azotea. Cena con vistas la noche de llegada, o desayuno.</span></li>
+      <li><strong>Foodhallen</strong> · Oud-West<span class="sub">Mercado gastro cubierto, cada uno a su bola. Cenas ~€15–20 p/p.</span></li>
+      <li><strong>Moeders</strong> · Rozengracht<span class="sub">Cocina holandesa casera de verdad (estamppot, hutspot) entre miles de fotos de madres. Reservad.</span></li>
+      <li><strong>Winkel 43</strong> · Noordermarkt<span class="sub">La mejor tarta de manzana de la ciudad. Merienda obligatoria.</span></li>
+      <li><strong>Rudi's</strong> · Albert Cuypmarkt<span class="sub">Stroopwafel caliente recién hecho, ~€3.</span></li>
+      <li><strong>Vleminckx Sausmeesters</strong> · centro<span class="sub">El cucurucho de patatas con salsas desde 1957.</span></li>
+      <li><strong>Pllek</strong> · NDSM (Noord)<span class="sub">Playa urbana con hogueras al atardecer. Ferry gratis desde Centraal.</span></li>
+      <li><strong>Fou Fow Ramen</strong> · Jordaan<span class="sub">Comida rica y barata si el día sale asiático.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="chip fla">GNT</span> Gante</h3>
+    <ul>
+      <li><strong>Balls &amp; Glory</strong><span class="sub">Albóndigas gigantes rellenas, invento local. Comidas ~€12.</span></li>
+      <li><strong>Holy Food Market</strong><span class="sub">Mercado gastronómico dentro de una capilla del siglo XVI.</span></li>
+      <li><strong>Amadeus</strong> · Patershol<span class="sub">Costillas ilimitadas en ambiente de taberna. Con un viajero de 17 años, éxito garantizado. Reservad.</span></li>
+      <li><strong>Dulle Griet</strong> · Vrijdagmarkt<span class="sub">La cerveza Max de 1,2 L: dejas un zapato de fianza. Los adultos, claro.</span></li>
+      <li><strong>Julie's House</strong> · junto al Gravensteen<span class="sub">Tartas y desayunos. Cuberdons (conos morados) en los puestos del centro.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="chip fla">BRG</span> Brujas</h3>
+    <ul>
+      <li><strong>De Halve Maan</strong><span class="sub">Cervecería histórica; comida sencilla y Brugse Zot de la fuente.</span></li>
+      <li><strong>That's Toast</strong><span class="sub">Brunch/tostas creativas, ideal comida ligera.</span></li>
+      <li><strong>Frituras del Markt</strong><span class="sub">Frites belgas de verdad sin sentarse a manteles.</span></li>
+      <li><strong>Dumon</strong><span class="sub">Chocolate artesano de la familia Dumon, mejor que las cadenas de escaparate.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="chip bru">BRU</span> Bruselas</h3>
+    <ul>
+      <li><strong>Noordzee / Mer du Nord</strong> · Sainte-Catherine<span class="sub">Marisco y croquetas de gambas de pie en la calle. Institución.</span></li>
+      <li><strong>Fin de Siècle</strong><span class="sub">Cocina belga, raciones enormes, precios honestos. No reservan: id a las 18:30.</span></li>
+      <li><strong>Chez Léon</strong><span class="sub">Los mejillones con patatas de siempre. Turístico pero solvente.</span></li>
+      <li><strong>Maison Dandoy</strong><span class="sub">El gofre canónico: el de Lieja, caliente, sin toppings.</span></li>
+      <li><strong>Fritland / Maison Antoine</strong><span class="sub">Los dos tótems de las frites. Fritland junto a la Bolsa; Antoine en Place Jourdan.</span></li>
+      <li><strong>Delirium Café</strong><span class="sub">Más de 2.000 cervezas en carta. Callejón de Jeanneke Pis.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= MAPAS ================= -->
+<section class="panel" id="p-mapas">
+  <h2 class="panel-title">Mapas</h2>
+  <p class="panel-sub">Cada punto abre directamente en Google Maps con navegación a un toque. Arriba, vuestra lista compartida del grupo.</p>
+
+  <a class="biglink" href="https://maps.app.goo.gl/EpqG3KARGUXwFQDi7" target="_blank" rel="noopener">
+    <span class="ic">⭐</span>
+    <span><strong>Nuestra lista de Google Maps</strong><span class="s">Los sitios guardados del grupo, siempre a mano</span></span>
+  </a>
+
+  <div class="card">
+    <h3><span class="chip ams">AMS</span> Ámsterdam</h3>
+    <ul>
+      <li class="maprow"><span><strong>Volkshotel</strong><span class="sub">Vuestra base · metro Wibautstraat</span></span><a href="https://www.google.com/maps/search/?api=1&query=Volkshotel+Wibautstraat+150+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Rijksmuseum</strong><span class="sub">Lun 10, 9:00</span></span><a href="https://www.google.com/maps/search/?api=1&query=Rijksmuseum+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Albert Cuypmarkt</strong><span class="sub">De Pijp · stroopwafels de Rudi's</span></span><a href="https://www.google.com/maps/search/?api=1&query=Albert+Cuypmarkt+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Winkel 43</strong><span class="sub">Tarta de manzana · Noordermarkt</span></span><a href="https://www.google.com/maps/search/?api=1&query=Winkel+43+Noordermarkt+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Foodhallen</strong><span class="sub">Cena del lunes</span></span><a href="https://www.google.com/maps/search/?api=1&query=Foodhallen+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Ferry Buiksloterweg</strong><span class="sub">Salida ruta Waterland · gratis</span></span><a href="https://www.google.com/maps/search/?api=1&query=Buiksloterweg+ferry+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Durgerdam</strong><span class="sub">Primera parada de la ruta en bici</span></span><a href="https://www.google.com/maps/search/?api=1&query=Durgerdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Puerto de Marken</strong><span class="sub">Comida + barco a Volendam</span></span><a href="https://www.google.com/maps/search/?api=1&query=Marken+haven" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Volendam</strong><span class="sub">Paseo por el dique</span></span><a href="https://www.google.com/maps/search/?api=1&query=Volendam+dijk" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Pllek (NDSM)</strong><span class="sub">Cena en Noord, martes</span></span><a href="https://www.google.com/maps/search/?api=1&query=Pllek+NDSM+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>A'DAM Lookout</strong><span class="sub">Mirador con columpio</span></span><a href="https://www.google.com/maps/search/?api=1&query=A'DAM+Lookout+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="chip fla">ANT</span> Amberes (escala del día 12)</h3>
+    <ul>
+      <li class="maprow"><span><strong>Antwerpen-Centraal</strong><span class="sub">Consignas para las maletas</span></span><a href="https://www.google.com/maps/search/?api=1&query=Antwerpen-Centraal+station" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Catedral de Nuestra Señora</strong><span class="sub">Rubens</span></span><a href="https://www.google.com/maps/search/?api=1&query=Onze-Lieve-Vrouwekathedraal+Antwerpen" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Grote Markt</strong><span class="sub">Fuente de Brabo</span></span><a href="https://www.google.com/maps/search/?api=1&query=Grote+Markt+Antwerpen" target="_blank" rel="noopener">Abrir ↗</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="chip fla">GNT</span> Gante</h3>
+    <ul>
+      <li class="maprow"><span><strong>Gent-Sint-Pieters</strong><span class="sub">Estación · tranvía 1 al centro · consignas</span></span><a href="https://www.google.com/maps/search/?api=1&query=Gent-Sint-Pieters+station" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Gravensteen</strong><span class="sub">Castillo · vie 14, 11:15</span></span><a href="https://www.google.com/maps/search/?api=1&query=Gravensteen+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Catedral de San Bavón</strong><span class="sub">Cordero Místico · vie 14, 9:00</span></span><a href="https://www.google.com/maps/search/?api=1&query=Sint-Baafskathedraal+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Graslei</strong><span class="sub">Los muelles · imprescindible de noche</span></span><a href="https://www.google.com/maps/search/?api=1&query=Graslei+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Patershol</strong><span class="sub">Barrio de restaurantes</span></span><a href="https://www.google.com/maps/search/?api=1&query=Patershol+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Balls &amp; Glory</strong><span class="sub">Comida del viernes</span></span><a href="https://www.google.com/maps/search/?api=1&query=Balls+and+Glory+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Dulle Griet</strong><span class="sub">La cerveza del zapato</span></span><a href="https://www.google.com/maps/search/?api=1&query=Dulle+Griet+Vrijdagmarkt+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="chip fla">BRG</span> Brujas</h3>
+    <ul>
+      <li class="maprow"><span><strong>Markt + Belfort</strong><span class="sub">Jue 13, primera hora</span></span><a href="https://www.google.com/maps/search/?api=1&query=Belfort+Markt+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Rozenhoedkaai</strong><span class="sub">LA foto de Brujas</span></span><a href="https://www.google.com/maps/search/?api=1&query=Rozenhoedkaai+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Begijnhof</strong><span class="sub">Con Minnewater al lado</span></span><a href="https://www.google.com/maps/search/?api=1&query=Begijnhof+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>De Halve Maan</strong><span class="sub">Cervecería · tour o patio</span></span><a href="https://www.google.com/maps/search/?api=1&query=Brouwerij+De+Halve+Maan+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Chocolates Dumon</strong><span class="sub">El bueno de verdad</span></span><a href="https://www.google.com/maps/search/?api=1&query=Chocolatier+Dumon+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="chip bru">BRU</span> Bruselas</h3>
+    <ul>
+      <li class="maprow"><span><strong>Appart'City Gare du Midi</strong><span class="sub">Vuestra base · Rue Rossini 38</span></span><a href="https://www.google.com/maps/search/?api=1&query=Appart'City+Confort+Bruxelles+Centre+Gare+du+Midi+Rue+Rossini+38" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Grand Place</strong><span class="sub">Tapiz de Flores 13–16 ago</span></span><a href="https://www.google.com/maps/search/?api=1&query=Grand+Place+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Manneken Pis</strong><span class="sub">A 3 min de la Grand Place</span></span><a href="https://www.google.com/maps/search/?api=1&query=Manneken+Pis+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Sablon</strong><span class="sub">Ruta del chocolate</span></span><a href="https://www.google.com/maps/search/?api=1&query=Place+du+Grand+Sablon+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Noordzee / Mer du Nord</strong><span class="sub">Marisco de pie · Sainte-Catherine</span></span><a href="https://www.google.com/maps/search/?api=1&query=Noordzee+Mer+du+Nord+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Atomium</strong><span class="sub">Metro 6 → Heysel</span></span><a href="https://www.google.com/maps/search/?api=1&query=Atomium+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Fin de Siècle</strong><span class="sub">Cena del sábado · sin reservas, id pronto</span></span><a href="https://www.google.com/maps/search/?api=1&query=Fin+de+Siecle+restaurant+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li class="maprow"><span><strong>Bruselas-Midi (parada Flibco)</strong><span class="sub">El bus del día 16, 7:00</span></span><a href="https://www.google.com/maps/search/?api=1&query=Gare+de+Bruxelles-Midi+Flibco+bus+stop" target="_blank" rel="noopener">Abrir ↗</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= TIPS ================= -->
+<section class="panel" id="p-tips">
+  <h2 class="panel-title">Tips</h2>
+  <p class="panel-sub">Lo que conviene saber antes de salir.</p>
+
+  <div class="card">
+    <h3>⚡ Reservas urgentes (orden de prioridad)</h3>
+    <ul>
+      <li><strong>1. Rijksmuseum</strong> — lun 10, franja 9:00. Cuatro tickets (el de 17 años, gratis pero con reserva).</li>
+      <li><strong>2. Balcón del Ayuntamiento (Alfombra de Flores)</strong> — se agota en días. Vie 14 tarde o sáb 15 a primera hora.</li>
+      <li><strong>3. Bus Flibco</strong> — ida 9 ago (~16:30) y vuelta 16 ago (7:00).</li>
+      <li><strong>4. Tren Bruselas→Ámsterdam del día 9</strong> — el precio sube cada semana.</li>
+      <li><strong>5. Mensaje a Kit Teng</strong> — pedir el código de entrada y preguntar si podéis dejar las maletas el día 14 de 11:00 a ~14:30.</li>
+      <li><strong>6. Bicis (mar 11), crucero canales (lun 10), San Bavón franja 9:00 y Gravensteen (vie 14), Belfort de Brujas (jue 13).</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🏠 Trucos de vuestros alojamientos</h3>
+    <ul>
+      <li><strong>Lavadora en Gante</strong> — el loft tiene lavadora: poned una la noche del 12 y viajad ligeros. Con el aire acondicionado del loft, la ropa se seca rápido.</li>
+      <li><strong>Cocinas en Gante y Bruselas</strong> — desayunos caseros los días 13, 14, 15 y 16: ahorro considerable para 4 personas, y el día del madrugón desayunáis sin depender de nada abierto.</li>
+      <li><strong>Compra para Bruselas</strong> — haced la compra el viernes en el centro (Carrefour Express); los propios huéspedes del Appart'City desaconsejan el Lidl más cercano al hotel.</li>
+      <li><strong>Checkout de Gante a las 11:00</strong> — no a las 12:00 como el Volkshotel. Está reflejado en el plan del día 14.</li>
+      <li><strong>Llegada al loft solo hasta las 21:00</strong> — el día 12 no apuréis Amberes más allá del tren de ~18:15.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>💳 Dinero</h3>
+    <ul>
+      <li>Tarjeta para todo; el efectivo es casi innecesario en ambos países.</li>
+      <li>Ojo en Países Bajos: algunos supermercados y locales <strong>no aceptan tarjetas de crédito</strong> (solo débito/Maestro). Llevad al menos una débito.</li>
+      <li>Propina: redondear o ~5–10% si el servicio fue bueno. No es obligatoria.</li>
+      <li>Agua del grifo excelente en todas partes: llevad botellas rellenables.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🚲 Supervivencia urbana</h3>
+    <ul>
+      <li>En Ámsterdam el carril bici es sagrado: <strong>no caminéis por él</strong> ni os paréis a mirar el móvil encima. El timbre que oís va en serio.</li>
+      <li>Al cruzar: mirad primero el carril bici, luego el tranvía, luego los coches.</li>
+      <li>Tranvías y metro: check-in Y check-out con la misma tarjeta, o se cobra tarifa máxima.</li>
+      <li>La zona de la estación de Midi en Bruselas es fea y de ambiente de tránsito por la noche: nada grave yendo los cuatro juntos, pero no es zona de pasear. Del Appart'City al centro, mejor en metro de vuelta por la noche.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>📅 Particularidades de vuestras fechas</h3>
+    <ul>
+      <li><strong>Sáb 15 ago = festivo en Bélgica</strong> (Asunción): tiendas cerradas, transporte en horario de domingo, Grand Place llena desde las 10:30. Madrugad la alfombra.</li>
+      <li>La <strong>Alfombra de Flores</strong> (13–16 ago) trae este año novedad: una segunda alfombra floral en la Bolsa de Bruselas dedicada al lúpulo y la cerveza belga. A dos calles de la Grand Place.</li>
+      <li><strong>Casa de Ana Frank</strong>: no está en el plan porque las entradas se liberan con 6 semanas de antelación y vuelan en minutos. Si alguien la quiere, mirad la web ya mismo por si queda algo suelto para el 10–12; sin entrada online no se entra.</li>
+      <li>Agosto: llevad chubasquero fino siempre. 22 °C y sol puede volverse 17 °C y llovizna en una hora, en ambos países.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🧳 Logística de equipaje</h3>
+    <ul>
+      <li>Consignas en Antwerpen-Centraal para la escala del día 12 (monedas o tarjeta).</li>
+      <li>Checkout Volkshotel 12:00: dejad las maletas en recepción si queréis apurar la mañana.</li>
+      <li>Día 14 en Gante: la mejor opción es que Kit Teng os deje guardar las maletas en el loft hasta las ~14:30; plan B, consignas de Gent-Sint-Pieters.</li>
+      <li>Para la mañana del 16: dejad todo listo la noche anterior; a las 6:40 no se piensa bien.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+<section class="panel" id="p-check">
+  <h2 class="panel-title">La lista</h2>
+  <p class="panel-sub">Marcad lo que ya esté hecho. Se guarda y lo veis los cuatro.</p>
+  <div class="check-status" id="check-status">Cargando lista…</div>
+  <div id="check-list"></div>
+  <div class="add-row">
+    <input type="text" id="new-item" placeholder="Añadir tarea (ej: reservar cena Amadeus)" maxlength="120" aria-label="Nueva tarea">
+    <button id="add-btn" type="button">Añadir</button>
+  </div>
+  <div class="err" id="check-err">No se pudo guardar. Comprueba la conexión y reintenta.</div>
+  <div class="storage-note">ℹ La lista se guarda en este dispositivo (no en un servidor ni en vuestra cuenta de Claude). Cada uno tendrá su propia copia en su móvil; para coordinar quién ha reservado qué, lo más práctico es avisar por el grupo de WhatsApp.</div>
+</section>
+
+</main>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="pill">
+    <button class="active" data-panel="p-itinerario"><span class="ic">🗓</span>Plan</button>
+    <button data-panel="p-transporte"><span class="ic">🚆</span>Viajar</button>
+    <button data-panel="p-comer"><span class="ic">🍟</span>Comer</button>
+    <button data-panel="p-mapas"><span class="ic">📍</span>Mapas</button>
+    <button data-panel="p-tips"><span class="ic">💡</span>Tips</button>
+    <button data-panel="p-check"><span class="ic">✅</span>Lista</button>
+  </div>
+</nav>
+
+<script>
+// ---------- Tabs ----------
+const tabs = document.querySelectorAll('nav.tabs button');
+tabs.forEach(btn => btn.addEventListener('click', () => {
+  tabs.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('section.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(btn.dataset.panel).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}));
+
+// ---------- Acordeones ----------
+document.querySelectorAll('.day-head').forEach(head => {
+  head.addEventListener('click', () => {
+    const day = head.closest('.day');
+    const open = day.classList.toggle('open');
+    head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+});
+// Abrir el primer día por defecto
+const firstDay = document.querySelector('.day');
+if (firstDay){ firstDay.classList.add('open'); firstDay.querySelector('.day-head').setAttribute('aria-expanded','true'); }
+
+// ---------- Checklist (guardada en este dispositivo, sin servidor externo) ----------
+const LS_KEY = 'trip-checklist-be-nl-2026';
+const DEFAULT_ITEMS = [
+  {t:'✔ Alojamientos: Volkshotel + loft de Kit Teng (Gante) + Appart\u0027City (Bruselas)', d:true},
+  {t:'Mensaje a Kit Teng: código de entrada + ¿dejar maletas el día 14 de 11:00 a 14:30?', d:false},
+  {t:'Rijksmuseum — 4 entradas, lun 10 a las 9:00 (la de 17 años gratis, también se reserva)', d:false},
+  {t:'Balcón Ayuntamiento — Alfombra de Flores (vie 14 tarde o sáb 15 mañana)', d:false},
+  {t:'Bus Flibco ida: Charleroi → Bruselas-Midi, dom 9 ~16:30', d:false},
+  {t:'Bus Flibco vuelta: Midi → Charleroi, dom 16 a las 7:00', d:false},
+  {t:'Tren Bruselas-Midi → Ámsterdam, dom 9 (~17:45)', d:false},
+  {t:'Tren Ámsterdam → Amberes → Gante, mié 12', d:false},
+  {t:'Crucero por canales al atardecer, lun 10 (~19:30)', d:false},
+  {t:'4 bicis para el mar 11 (MacBike / A-Bike)', d:false},
+  {t:'Belfort de Brujas — franja horaria, jue 13', d:false},
+  {t:'San Bavón franja 9:00 + Gravensteen, vie 14', d:false},
+  {t:'Cena Amadeus (Gante) — reservar', d:false},
+  {t:'Tarjeta Sanitaria Europea de los 4 en regla', d:false},
+  {t:'Comprobar entradas sueltas Casa de Ana Frank (10–12 ago)', d:false}
+];
+let items = [];
+const listEl = document.getElementById('check-list');
+const statusEl = document.getElementById('check-status');
+const errEl = document.getElementById('check-err');
+
+function render(){
+  listEl.innerHTML = '';
+  items.forEach((it, i) => {
+    const row = document.createElement('div');
+    row.className = 'check-item' + (it.d ? ' done' : '');
+    const box = document.createElement('button');
+    box.className = 'check-box';
+    box.setAttribute('aria-label', (it.d ? 'Desmarcar: ' : 'Marcar: ') + it.t);
+    box.textContent = it.d ? '✓' : '';
+    box.addEventListener('click', () => { items[i].d = !items[i].d; render(); save(); });
+    const txt = document.createElement('div');
+    txt.className = 'ct';
+    txt.textContent = it.t;
+    const del = document.createElement('button');
+    del.className = 'del';
+    del.setAttribute('aria-label','Eliminar tarea');
+    del.textContent = '✕';
+    del.addEventListener('click', () => { items.splice(i,1); render(); save(); });
+    row.append(box, txt, del);
+    listEl.appendChild(row);
+  });
+  const done = items.filter(x => x.d).length;
+  statusEl.textContent = done + ' de ' + items.length + ' completadas · guardado en este dispositivo';
+}
+
+function save(){
+  errEl.style.display = 'none';
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify({items}));
+  }catch(e){
+    errEl.style.display = 'block';
+  }
+}
+
+function load(){
+  let loaded = null;
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw){ loaded = JSON.parse(raw); }
+  }catch(e){ /* nada guardado todavía */ }
+  items = (loaded && Array.isArray(loaded.items)) ? loaded.items : DEFAULT_ITEMS.slice();
+  render();
+  if (!loaded) save();
+}
+
+document.getElementById('add-btn').addEventListener('click', addItem);
+document.getElementById('new-item').addEventListener('keydown', e => { if (e.key === 'Enter') addItem(); });
+function addItem(){
+  const inp = document.getElementById('new-item');
+  const v = inp.value.trim();
+  if (!v) return;
+  items.push({t:v, d:false});
+  inp.value = '';
+  render(); save();
+}
+
+load();
+</script>
+</body>
+</html>

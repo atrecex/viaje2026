@@ -89,6 +89,7 @@ p.panel-sub{color:var(--ink-soft);font-size:13.5px;margin-bottom:20px;max-width:
 .card li:last-child{border-bottom:0}
 .card li strong{font-weight:500}
 .card li .sub{display:block;font-size:12.5px;color:var(--ink-soft)}
+.maprow .sub{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
 .price{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);white-space:nowrap}
 
 /* ---------- Checklist ---------- */
@@ -145,6 +146,8 @@ nav.tabs .ic svg{display:block;margin:0 auto 2px}
 .day-head:active{background:#FAFAF8}
 .maprow a{transition:background .12s,color .12s,border-color .12s}
 .card li strong{letter-spacing:-.01em}
+.day-body ul li.maprow{padding:11px 0;border-bottom:1px solid #EFEEE9}
+.day-body ul li.maprow:last-child{border-bottom:0}
 ::selection{background:var(--accent);color:#fff}
 
 .food-photo{position:relative;margin:-20px -18px 16px;aspect-ratio:16/6;overflow:hidden;border-bottom:1px solid var(--line);border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0}
@@ -167,7 +170,7 @@ nav.tabs .ic svg{display:block;margin:0 auto 2px}
           <div><b>02</b><span>países</span></div>
         </div>
       </div>
-      <div class="hero-photo"><img src="https://images.unsplash.com/photo-1759720694996-5f6b3435fe5a?q=80&w=1200&auto=format&fit=crop" alt="Casas de los canales de Ámsterdam al anochecer" loading="eager"></div>
+      <div class="hero-photo"><img id="hero-img" src="https://images.unsplash.com/photo-1595698251407-8e7e3030a715?q=80&w=1200&auto=format&fit=crop" alt="Campo verde junto al agua en Kinderdijk al atardecer" loading="eager"></div>
     </div>
   </div>
 </header>
@@ -345,7 +348,7 @@ nav.tabs .ic svg{display:block;margin:0 auto 2px}
           <div class="slot"><time>12:00</time><div><h4>Marolles + ascensor del Palacio de Justicia</h4><p>Barrio popular, mercadillo de Jeu de Balle (mañanas) y el ascensor panorámico gratuito. Comida: Noordzee/Mer du Nord — marisco de pie en la calle, institución local (Sainte-Catherine).</p><span class="tag free">Ascensor gratis</span></div></div>
           <div class="slot"><time>15:00</time><div><h4>Atomium + Mini-Europe</h4><p>Metro línea 6 hasta Heysel. El Atomium por dentro (~€16–17) es opcional; por fuera, imprescindible. En Mini-Europe está la versión en miniatura 1:25 de la alfombra de este año. Alternativa si no apetece: Parlamento Europeo (Parlamentarium, gratis) + parque del Cincuentenario.</p></div></div>
           <div class="slot"><time>17:30</time><div><h4>Cena antes de la alfombra</h4><p>Cena belga: Fin de Siècle (raciones enormes, sin reservas, id pronto) o los mejillones de Chez Léon (turístico pero cumple). Comed pronto para tener margen antes de las 19:30.</p></div></div>
-          <div class="slot"><time>19:30</time><div><h4>Grand Place: Tapiz de Flores 2026</h4><p>La visita a fondo: 1.680 m² de dalias y begonias recreando La Gran Ola de Hokusai. Con la luz cayendo es el mejor momento para verla, antes del espectáculo. Acceso a pie de calle gratis. Para la vista panorámica: balcón del Ayuntamiento (~€6–7, venta ya abierta — reservad ya online) o mesa junto a la ventana en Le Roy d'Espagne.</p><span class="tag book">Balcón: reservar YA</span><span class="tag free">A pie de calle gratis</span></div></div>
+          <div class="slot"><time>19:30</time><div><h4>Grand Place: Tapiz de Flores 2026</h4><p>La visita a fondo: 1.680 m² de dalias y begonias recreando La Gran Ola de Hokusai. Con la luz cayendo es el mejor momento para verla, antes del espectáculo. Acceso a pie de calle gratis. Vista panorámica desde el balcón del Ayuntamiento: entrada ya reservada.</p><span class="tag free">Balcón: reservado ✔</span></div></div>
           <div class="slot"><time>21:00</time><div><h4>Espectáculo de luz y sonido</h4><p>Sobre la Grand Place, cada media hora entre 21:00 y 23:00. Gratis. La plaza iluminada con la alfombra es el gran momento del viaje. Después, Delirium Café (más de 2.000 cervezas) o las terrazas de Saint-Géry para la última noche.</p><span class="tag free">Gratis</span></div></div>
           <div class="day-note"><strong>Ojo, festivo:</strong> muchas tiendas cerradas y transporte con horario de domingo. Los museos y lo turístico abren con normalidad. <strong>Aprovechad la cocina del Appart'City</strong> para el desayuno madrugador: comprad algo el viernes en el centro (Carrefour Express; los propios huéspedes desaconsejan el Lidl más cercano al hotel).</div>
         </div>
@@ -397,7 +400,7 @@ nav.tabs .ic svg{display:block;margin:0 auto 2px}
       <li class="maprow"><span><strong>SNCB / Belgian Train</strong><span class="sub">Trenes dentro de Bélgica (Gante–Brujas, Gante–Bruselas) · también app</span></span><a href="https://www.belgiantrain.be" target="_blank" rel="noopener">Comprar ↗</a></li>
       <li class="maprow"><span><strong>GVB Ámsterdam</strong><span class="sub">Pases 24/48/72 h y Amsterdam &amp; Region Travel Ticket (plan B del día 11)</span></span><a href="https://www.gvb.nl" target="_blank" rel="noopener">Comprar ↗</a></li>
       <li class="maprow"><span><strong>Rijksmuseum</strong><span class="sub">4 entradas, lun 10 franja 10:00 · la de 17 años gratis pero se reserva</span></span><a href="https://www.rijksmuseum.nl/en/tickets" target="_blank" rel="noopener">Reservar ↗</a></li>
-      <li class="maprow"><span><strong>Flower Carpet Brussels</strong><span class="sub">Balcón del Ayuntamiento (~€6–7) · venta ya abierta, reservad YA</span></span><a href="https://shop.utick.net/?pos=FLOWERCARPET&module=CATALOGUE&lg=EN" target="_blank" rel="noopener">Reservar ↗</a></li>
+      <li class="maprow"><span><strong>Flower Carpet Brussels</strong><span class="sub">Balcón del Ayuntamiento ✔ reservado — sáb 15, 19:30</span></span><a href="https://shop.utick.net/?pos=FLOWERCARPET&module=CATALOGUE&lg=EN" target="_blank" rel="noopener">Ver ↗</a></li>
       <li class="maprow"><span><strong>Musea Brugge</strong><span class="sub">Belfort de Brujas: franja horaria del jueves 13</span></span><a href="https://www.museabrugge.be" target="_blank" rel="noopener">Reservar ↗</a></li>
       <li class="maprow"><span><strong>Catedral de San Bavón</strong><span class="sub">Cordero Místico con realidad aumentada · franja de las 9:00 del vie 14</span></span><a href="https://www.sintbaafskathedraal.be" target="_blank" rel="noopener">Reservar ↗</a></li>
       <li class="maprow"><span><strong>Gravensteen (Historische Huizen Gent)</strong><span class="sub">Castillo de los Condes · vie 14</span></span><a href="https://historischehuizen.stad.gent" target="_blank" rel="noopener">Reservar ↗</a></li>
@@ -527,150 +530,7 @@ nav.tabs .ic svg{display:block;margin:0 auto 2px}
   <p class="panel-sub" style="margin-bottom:14px">Todo lo que teníais guardado en Maps, organizado por ciudad y categoría. Toca cada ciudad para desplegarla.</p>
 
   <div class="timeline" style="padding-left:0">
-    <style>
-:root{
-  --bg:#EDEBE6;
-  --card:#FFFFFF;
-  --ink:#141412;
-  --ink-soft:#8A8880;
-  --line:#DBD9D2;
-  --accent:#1E5C46;
-  --r:16px;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sans:"Space Grotesk","Instrument Sans",system-ui,-apple-system,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.55;font-size:15.5px;padding-bottom:110px}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-img{display:block;max-width:100%}
-
-/* ---------- Cabecera editorial ---------- */
-header{padding:18px 0 6px}
-.hero{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);overflow:hidden}
-.hero-inner{padding:26px 22px 24px}
-.kicker{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
-h1{font-weight:500;font-size:clamp(34px,8vw,52px);line-height:1.02;letter-spacing:-.03em}
-h1 .dot{color:var(--accent)}
-.route-strip{margin-top:14px;font-weight:500;font-size:clamp(16px,4vw,20px);line-height:1.35;color:var(--ink-soft);letter-spacing:-.01em}
-.route-strip .arr-lead{color:var(--accent);margin-right:6px}
-.route-strip .stn{color:var(--ink-soft)}
-.route-strip .stn:first-of-type{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.route-strip .arr{display:none}
-.hero-photo{aspect-ratio:16/8;overflow:hidden;border-top:1px solid var(--line)}
-.hero-photo img{width:100%;height:100%;object-fit:cover}
-
-main{padding-top:22px}
-section.panel{display:none}
-section.panel.active{display:block;animation:fadeUp .3s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){section.panel.active{animation:none}}
-
-h2.panel-title{font-weight:500;font-size:30px;letter-spacing:-.02em;margin-bottom:4px}
-h2.panel-title::after{content:".";color:var(--accent)}
-p.panel-sub{color:var(--ink-soft);font-size:13.5px;margin-bottom:20px;max-width:56ch}
-
-/* ---------- Itinerario editorial ---------- */
-.timeline{position:relative;padding-left:0}
-.timeline::before{display:none}
-.day{position:relative;margin-bottom:16px;counter-increment:dia}
-.day::before{display:none}
-.day-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.day-photo{aspect-ratio:16/7;overflow:hidden;border-bottom:1px solid var(--line)}
-.day-photo img{width:100%;height:100%;object-fit:cover}
-.day-head{width:100%;display:flex;align-items:flex-start;gap:14px;background:none;border:0;padding:16px 18px;cursor:pointer;text-align:left;font-family:var(--sans)}
-.day-head::before{content:counter(dia,decimal-leading-zero);font-weight:500;font-size:28px;letter-spacing:-.02em;color:var(--accent);line-height:1.1;flex-shrink:0}
-.day-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:var(--r)}
-.day-date{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
-.day-title{font-weight:500;font-size:18px;line-height:1.2;color:var(--ink);margin-top:3px;letter-spacing:-.01em}
-.day-city{font-size:13px;color:var(--ink-soft);margin-top:3px}
-.day-city::before{content:"↳ ";color:var(--accent)}
-.chev{margin-left:auto;color:var(--ink-soft);transition:transform .2s;flex-shrink:0;font-size:13px;padding-top:8px}
-.day.open .chev{transform:rotate(180deg)}
-.day-body{display:none;padding:0 18px 18px;border-top:1px solid var(--line)}
-.day.open .day-body{display:block}
-.slot{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #EFEEE9}
-.slot:last-child{border-bottom:0}
-.slot time{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink);padding-top:2px}
-.slot h4{font-weight:500;font-size:15px;margin-bottom:2px;letter-spacing:-.01em}
-.slot p{font-size:13.5px;color:var(--ink-soft)}
-.tag{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-top:7px;margin-right:5px;border:1px solid var(--line);color:var(--ink-soft);background:transparent}
-.tag.book{border-color:var(--accent);color:var(--accent)}
-.tag.free{border-color:var(--ink);color:var(--ink)}
-.day-note{background:var(--bg);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--ink-soft);margin-top:14px}
-.day-note strong{color:var(--ink);font-weight:500}
-
-/* ---------- Tarjetas ---------- */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;margin-bottom:14px}
-.card h3{font-weight:500;font-size:17px;margin-bottom:10px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em;border-bottom:1px solid var(--line);padding-bottom:10px}
-.chip{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:5px;border:1px solid var(--ink);color:var(--ink);background:transparent}
-.chip.ams,.chip.fla,.chip.bru,.chip.rail{background:transparent;color:var(--ink)}
-.card ul{list-style:none}
-.card li{padding:10px 0;border-bottom:1px solid #EFEEE9;font-size:14px}
-.card li:last-child{border-bottom:0}
-.card li strong{font-weight:500}
-.card li .sub{display:block;font-size:12.5px;color:var(--ink-soft)}
-.price{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);white-space:nowrap}
-
-/* ---------- Checklist ---------- */
-.check-status{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
-.check-item{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:8px}
-.check-item.done{opacity:.45}
-.check-item.done .ct{text-decoration:line-through}
-.check-box{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;flex-shrink:0;margin-top:1px;display:grid;place-items:center;font-size:12px;color:#fff}
-.check-item.done .check-box{background:var(--accent);border-color:var(--accent)}
-.check-box:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ct{font-size:14px;font-weight:500;flex:1}
-.ct .sub{display:block;font-weight:400;font-size:12.5px;color:var(--ink-soft)}
-.del{background:none;border:0;color:#C9C7C0;font-size:15px;cursor:pointer;padding:2px 4px}
-.del:hover{color:var(--accent)}
-.add-row{display:flex;gap:8px;margin-top:16px}
-.add-row input{flex:1;border:1px solid var(--line);border-radius:10px;padding:12px 15px;font-family:var(--sans);font-size:14px;background:#fff}
-.add-row input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
-.add-row button{background:var(--accent);color:#fff;border:0;border-radius:10px;font-family:var(--sans);font-weight:500;font-size:14px;padding:0 20px;cursor:pointer}
-.storage-note{font-size:12px;color:var(--ink-soft);margin-top:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
-.err{color:var(--accent);font-size:12.5px;margin-top:8px;display:none}
-
-/* ---------- Mapas ---------- */
-.biglink{display:flex;align-items:center;gap:14px;background:var(--accent);color:#fff;border-radius:var(--r);padding:18px 18px;text-decoration:none;margin-bottom:16px}
-.biglink .ic{font-size:22px}
-.biglink strong{display:block;font-size:16px;font-weight:500;letter-spacing:-.01em}
-.biglink span.s{display:block;font-size:12.5px;color:#BFD9CC;margin-top:2px}
-.maprow{display:flex;align-items:center;gap:10px;justify-content:space-between}
-.maprow a{color:var(--ink);text-decoration:none;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border:1px solid var(--ink);border-radius:999px;padding:6px 12px;flex-shrink:0}
-.maprow a:active{background:var(--accent);color:#fff;border-color:var(--accent)}
-
-/* ---------- Nav flotante azul ---------- */
-nav.tabs{position:fixed;bottom:14px;left:0;right:0;z-index:50;padding:0 14px;pointer-events:none}
-nav.tabs .pill{pointer-events:auto;max-width:560px;margin:0 auto;background:var(--accent);border-radius:14px;box-shadow:0 16px 40px rgba(30,92,70,.35);display:flex;gap:2px;padding:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom) * .4)}
-nav.tabs button{flex:1;background:transparent;border:0;color:#A9C6B8;font-family:var(--sans);font-weight:500;font-size:10px;padding:8px 0 7px;border-radius:9px;cursor:pointer;letter-spacing:.02em}
-nav.tabs button .ic{display:block;font-size:15px;margin-bottom:1px}
-nav.tabs button.active{background:#fff;color:var(--accent)}
-nav.tabs button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-
-/* ---------- Crédito fotos ---------- */
-.photo-credit{font-family:var(--mono);font-size:10px;color:var(--ink-soft);text-align:center;margin:26px 0 6px;letter-spacing:.06em;text-transform:uppercase}
-.photo-credit a{color:var(--ink-soft)}
-
-/* --- Detalles editoriales v2 --- */
-.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:20px;border-top:1px solid var(--line)}
-.hero-stats div{padding:12px 4px 2px;border-right:1px solid var(--line)}
-.hero-stats div:last-child{border-right:0}
-.hero-stats b{display:block;font-weight:500;font-size:clamp(22px,6vw,30px);letter-spacing:-.02em;color:var(--accent);line-height:1}
-.hero-stats span{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-.day-photo{position:relative}
-.fig{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(4px);font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.12em;padding:5px 9px;border-radius:5px;color:var(--ink)}
-h2.panel-title::before{content:"(" attr(data-n) ")";font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);vertical-align:14px;margin-right:8px;letter-spacing:.05em}
-nav.tabs .ic svg{display:block;margin:0 auto 2px}
-.biglink .ic svg{width:22px;height:22px}
-.day-head:active{background:#FAFAF8}
-.maprow a{transition:background .12s,color .12s,border-color .12s}
-.card li strong{letter-spacing:-.01em}
-::selection{background:var(--accent);color:#fff}
-
-.food-photo{position:relative;margin:-20px -18px 16px;aspect-ratio:16/6;overflow:hidden;border-bottom:1px solid var(--line);border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0}
-.food-photo img{width:100%;height:100%;object-fit:cover}
-</style>
+    <style>#p-mapas .timeline::before{display:none}#p-mapas .day::before{display:none}#p-mapas .day{margin-bottom:12px}</style>
 
     <article class="day" style="--dot:var(--ams)">
       <div class="day-card">
@@ -864,7 +724,7 @@ nav.tabs .ic svg{display:block;margin:0 auto 2px}
     <h3>⚡ Reservas urgentes (orden de prioridad)</h3>
     <ul>
       <li><strong>1. Rijksmuseum</strong> ✔ — confirmado lun 10 a las 10:00. Iréis andando desde el Volkshotel (~25 min).</li>
-      <li><strong>2. Balcón del Ayuntamiento (Alfombra de Flores)</strong> — se agota en días. Vie 14 tarde o sáb 15 a primera hora.</li>
+      <li><strong>2. Balcón del Ayuntamiento (Alfombra de Flores)</strong> ✔ — reservado, sáb 15 a las 19:30.</li>
       <li><strong>4. Coche de alquiler</strong> — recogida en Charleroi (día 9) y devolución en Schiphol/Ámsterdam. Confirmad que el drop-off internacional está permitido.</li>
       <li><strong>5. Bus Flibco de vuelta</strong> — Midi → Charleroi, 16 ago a las 7:00.</li>
       <li><strong>6. Mensaje a Kit Teng</strong> — pedir el código de entrada y preguntar si podéis dejar las maletas el día 14 de 11:00 a ~14:30.</li>
@@ -954,12 +814,23 @@ nav.tabs .ic svg{display:block;margin:0 auto 2px}
 
 <script>
 // ---------- Tabs ----------
+const heroPhotos = {
+  'p-itinerario': ['https://images.unsplash.com/photo-1595698251407-8e7e3030a715?q=80&w=1200&auto=format&fit=crop', 'Campo verde junto al agua en Kinderdijk al atardecer'],
+  'p-transporte': ['https://images.unsplash.com/photo-1565349173908-1cf6bc9fd4ee?q=80&w=1200&auto=format&fit=crop', 'Calle de Dordrecht, Países Bajos'],
+  'p-comer': ['https://images.unsplash.com/photo-1599731316496-a3018cde6bda?q=80&w=1200&auto=format&fit=crop', 'Plato de comida en Ámsterdam'],
+  'p-mapas': ['https://images.unsplash.com/photo-1655653362715-83735a76c6aa?q=80&w=1200&auto=format&fit=crop', 'Molino de viento en un campo verde'],
+  'p-tips': ['https://images.unsplash.com/flagged/photo-1558954157-7104f14c2ecc?q=80&w=1200&auto=format&fit=crop', 'Consejos de viaje'],
+  'p-check': ['https://images.unsplash.com/photo-1605315188787-e3c8f6bf927a?q=80&w=1200&auto=format&fit=crop', 'Bicicleta junto a un canal en Ámsterdam'],
+};
+const heroImg = document.getElementById('hero-img');
 const tabs = document.querySelectorAll('nav.tabs button');
 tabs.forEach(btn => btn.addEventListener('click', () => {
   tabs.forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   document.querySelectorAll('section.panel').forEach(p => p.classList.remove('active'));
   document.getElementById(btn.dataset.panel).classList.add('active');
+  const photo = heroPhotos[btn.dataset.panel];
+  if (photo && heroImg) { heroImg.src = photo[0]; heroImg.alt = photo[1]; }
   window.scrollTo({top:0, behavior:'smooth'});
 }));
 
@@ -981,7 +852,7 @@ const DEFAULT_ITEMS = [
   {t:'✔ Alojamientos: Volkshotel + loft de Kit Teng (Gante) + Appart\u0027City (Bruselas)', d:true},
   {t:'Mensaje a Kit Teng: código de entrada + ¿dejar maletas el día 14 de 11:00 a 14:30?', d:false},
   {t:'✔ Rijksmuseum confirmado — lun 10 a las 10:00, iremos andando', d:true},
-  {t:'Balcón Ayuntamiento — Alfombra de Flores, sáb 15 a las 19:30', d:false},
+  {t:'✔ Balcón Ayuntamiento confirmado — Alfombra de Flores, sáb 15 a las 19:30', d:true},
   {t:'Coche de alquiler: reservar recogida en Charleroi y devolución en Schiphol (confirmar drop-off internacional)', d:false},
   {t:'Bus Flibco vuelta: Midi → Charleroi, dom 16 a las 7:00', d:false},
   {t:'Tren Ámsterdam → Amberes → Gante, mié 12', d:false},

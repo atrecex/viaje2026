@@ -148,6 +148,12 @@ nav.tabs .ic svg{display:block;margin:0 auto 2px}
 .card li strong{letter-spacing:-.01em}
 .day-body ul li.maprow{padding:11px 0;border-bottom:1px solid #EFEEE9}
 .day-body ul li.maprow:last-child{border-bottom:0}
+.stay-row{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0 4px}
+.stay-row .stay-ic{flex-shrink:0;width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center}
+.stay-row .stay-txt{flex:1;min-width:0}
+.stay-row .stay-txt strong{display:block;font-size:14px;font-weight:500}
+.stay-row .stay-txt span{display:block;font-size:12px;color:var(--ink-soft)}
+.stay-row a{color:var(--ink);text-decoration:none;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border:1px solid var(--ink);border-radius:999px;padding:6px 12px;flex-shrink:0}
 ::selection{background:var(--accent);color:#fff}
 
 .food-photo{position:relative;margin:-20px -18px 16px;aspect-ratio:16/6;overflow:hidden;border-bottom:1px solid var(--line);border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0}
@@ -540,6 +546,21 @@ nav.tabs .ic svg{display:block;margin:0 auto 2px}
           <span class="chev">▾</span>
         </button>
         <div class="day-body">
+          <div class="stay-row">
+            <span class="stay-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 0 0 1 1h4v-6h2v6h4a1 1 0 0 0 1-1v-9"/></svg></span>
+            <span class="stay-txt"><strong>Volkshotel</strong><span>Wibautstraat 150 · 9–12 ago</span></span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Volkshotel+Wibautstraat+150+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a>
+          </div>
+          <p style="font-size:12px;font-weight:600;color:var(--ams);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 4px">Puntos del itinerario</p>
+          <ul style="list-style:none">
+            <li class="maprow"><span><strong>Rijksmuseum</strong><span class="sub">Lun 10, 10:00</span></span><a href="https://www.google.com/maps/search/?api=1&query=Rijksmuseum+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Albert Cuypmarkt</strong><span class="sub">De Pijp · stroopwafels de Rudi's</span></span><a href="https://www.google.com/maps/search/?api=1&query=Albert+Cuypmarkt+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Ferry Buiksloterweg</strong><span class="sub">Salida ruta Waterland · gratis</span></span><a href="https://www.google.com/maps/search/?api=1&query=Buiksloterweg+ferry+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Durgerdam</strong><span class="sub">Primera parada de la ruta en bici</span></span><a href="https://www.google.com/maps/search/?api=1&query=Durgerdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Puerto de Marken</strong><span class="sub">Comida + barco a Volendam</span></span><a href="https://www.google.com/maps/search/?api=1&query=Marken+haven" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Volendam</strong><span class="sub">Paseo por el dique</span></span><a href="https://www.google.com/maps/search/?api=1&query=Volendam+dijk" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>A'DAM Lookout</strong><span class="sub">Mirador con columpio</span></span><a href="https://www.google.com/maps/search/?api=1&query=A'DAM+Lookout+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
+          </ul>
           <p style="font-size:12px;font-weight:600;color:var(--ams);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 4px">Comer y beber</p>
           <ul style="list-style:none">
             <li class="maprow"><span><strong>Café Restaurant De Reiger</strong><span class="sub">Eetcafé de barrio, 20-40€</span></span><a href="https://www.google.com/maps/search/?api=1&query=Cafe+Restaurant+De+Reiger+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
@@ -607,9 +628,37 @@ nav.tabs .ic svg{display:block;margin:0 auto 2px}
         </button>
         <div class="day-body">
           <ul style="list-style:none;margin-top:12px">
+            <li class="maprow"><span><strong>Antwerpen-Centraal</strong><span class="sub">Consignas para las maletas</span></span><a href="https://www.google.com/maps/search/?api=1&query=Antwerpen-Centraal+station" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Catedral de Nuestra Señora</strong><span class="sub">Rubens</span></span><a href="https://www.google.com/maps/search/?api=1&query=Onze-Lieve-Vrouwekathedraal+Antwerpen" target="_blank" rel="noopener">Abrir ↗</a></li>
             <li class="maprow"><span><strong>Fuente del Brabo</strong><span class="sub">Monumento en la Grote Markt</span></span><a href="https://www.google.com/maps/search/?api=1&query=Brabo+Fountain+Antwerp" target="_blank" rel="noopener">Abrir ↗</a></li>
             <li class="maprow"><span><strong>Museum aan de Stroom (MAS)</strong><span class="sub">Museo panorámico junto al puerto</span></span><a href="https://www.google.com/maps/search/?api=1&query=MAS+Museum+aan+de+Stroom+Antwerp" target="_blank" rel="noopener">Abrir ↗</a></li>
             <li class="maprow"><span><strong>Castillo Steen</strong><span class="sub">Fortaleza medieval, la más antigua de la ciudad</span></span><a href="https://www.google.com/maps/search/?api=1&query=Het+Steen+Antwerp" target="_blank" rel="noopener">Abrir ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="day" style="--dot:var(--fla)">
+      <div class="day-card">
+        <button class="day-head" aria-expanded="false">
+          <span><span class="day-title" style="display:block">Gante</span><span class="day-city" style="display:block">Castillo, campanario y catedral</span></span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <div class="stay-row">
+            <span class="stay-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 0 0 1 1h4v-6h2v6h4a1 1 0 0 0 1-1v-9"/></svg></span>
+            <span class="stay-txt"><strong>Loft de Kit Teng</strong><span>Puinstraat 36 · 12–14 ago</span></span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Puinstraat+36+9000+Gent+Belgium" target="_blank" rel="noopener">Abrir ↗</a>
+          </div>
+          <ul style="list-style:none;margin-top:12px">
+            <li class="maprow"><span><strong>Belfort van Gent</strong><span class="sub">Campanario, patrimonio UNESCO, vistas de la ciudad</span></span><a href="https://www.google.com/maps/search/?api=1&query=Belfort+van+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Castillo de los Condes (Gravensteen)</strong><span class="sub">El castillo medieval del día 14</span></span><a href="https://www.google.com/maps/search/?api=1&query=Gravensteen+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Catedral de San Bavón</strong><span class="sub">El Cordero Místico, franja de las 9:00 del día 14</span></span><a href="https://www.google.com/maps/search/?api=1&query=Sint-Baafskathedraal+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Gent-Sint-Pieters</strong><span class="sub">Estación · tranvía 1 al centro · consignas</span></span><a href="https://www.google.com/maps/search/?api=1&query=Gent-Sint-Pieters+station" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Graslei</strong><span class="sub">Los muelles · imprescindible de noche</span></span><a href="https://www.google.com/maps/search/?api=1&query=Graslei+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Patershol</strong><span class="sub">Barrio de restaurantes</span></span><a href="https://www.google.com/maps/search/?api=1&query=Patershol+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Balls &amp; Glory</strong><span class="sub">Comida del viernes</span></span><a href="https://www.google.com/maps/search/?api=1&query=Balls+and+Glory+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Dulle Griet</strong><span class="sub">La cerveza del zapato</span></span><a href="https://www.google.com/maps/search/?api=1&query=Dulle+Griet+Vrijdagmarkt+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
           </ul>
         </div>
       </div>
@@ -628,7 +677,12 @@ nav.tabs .ic svg{display:block;margin:0 auto 2px}
             <li class="maprow"><span><strong>Chez Albert</strong><span class="sub">Gofres/waffles</span></span><a href="https://www.google.com/maps/search/?api=1&query=Chez+Albert+Gauffres+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
             <li class="maprow"><span><strong>De Burg</strong><span class="sub">Plaza histórica junto al Markt</span></span><a href="https://www.google.com/maps/search/?api=1&query=Burg+Square+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
             <li class="maprow"><span><strong>Dijver</strong><span class="sub">Zona de canal, paseo</span></span><a href="https://www.google.com/maps/search/?api=1&query=Dijver+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Rozenhoedkaai</strong><span class="sub">LA foto de Brujas</span></span><a href="https://www.google.com/maps/search/?api=1&query=Rozenhoedkaai+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
             <li class="maprow"><span><strong>Le Roi de la Gaufre</strong><span class="sub">Gofres</span></span><a href="https://www.google.com/maps/search/?api=1&query=Le+Roi+de+la+Gaufre+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Markt + Belfort</strong><span class="sub">Jue 13, primera hora</span></span><a href="https://www.google.com/maps/search/?api=1&query=Belfort+Markt+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Begijnhof</strong><span class="sub">Con Minnewater al lado</span></span><a href="https://www.google.com/maps/search/?api=1&query=Begijnhof+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>De Halve Maan</strong><span class="sub">Cervecería · tour o patio</span></span><a href="https://www.google.com/maps/search/?api=1&query=Brouwerij+De+Halve+Maan+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Chocolates Dumon</strong><span class="sub">El bueno de verdad</span></span><a href="https://www.google.com/maps/search/?api=1&query=Chocolatier+Dumon+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
           </ul>
         </div>
       </div>
@@ -641,78 +695,26 @@ nav.tabs .ic svg{display:block;margin:0 auto 2px}
           <span class="chev">▾</span>
         </button>
         <div class="day-body">
+          <div class="stay-row">
+            <span class="stay-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 0 0 1 1h4v-6h2v6h4a1 1 0 0 0 1-1v-9"/></svg></span>
+            <span class="stay-txt"><strong>Appart'City Confort Gare du Midi</strong><span>Rue Rossini 38 · 14–16 ago</span></span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Appart%27City+Rue+Rossini+38+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a>
+          </div>
           <ul style="list-style:none;margin-top:12px">
             <li class="maprow"><span><strong>Catedral de San Miguel y Santa Gúdula</strong><span class="sub">La catedral principal de la ciudad</span></span><a href="https://www.google.com/maps/search/?api=1&query=Cathedral+of+St+Michael+and+St+Gudula+Brussels" target="_blank" rel="noopener">Abrir ↗</a></li>
             <li class="maprow"><span><strong>Galerías Reales Saint Hubert</strong><span class="sub">Galería comercial elegante</span></span><a href="https://www.google.com/maps/search/?api=1&query=Galeries+Royales+Saint-Hubert+Brussels" target="_blank" rel="noopener">Abrir ↗</a></li>
             <li class="maprow"><span><strong>Frites Atelier</strong><span class="sub">Fritas de autor</span></span><a href="https://www.google.com/maps/search/?api=1&query=Frites+Atelier+Brussels" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Grand Place</strong><span class="sub">Tapiz de Flores 13–16 ago</span></span><a href="https://www.google.com/maps/search/?api=1&query=Grand+Place+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Manneken Pis</strong><span class="sub">A 3 min de la Grand Place</span></span><a href="https://www.google.com/maps/search/?api=1&query=Manneken+Pis+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Sablon</strong><span class="sub">Ruta del chocolate</span></span><a href="https://www.google.com/maps/search/?api=1&query=Place+du+Grand+Sablon+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Noordzee / Mer du Nord</strong><span class="sub">Marisco de pie · Sainte-Catherine</span></span><a href="https://www.google.com/maps/search/?api=1&query=Noordzee+Mer+du+Nord+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Atomium</strong><span class="sub">Metro 6 → Heysel</span></span><a href="https://www.google.com/maps/search/?api=1&query=Atomium+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Fin de Siècle</strong><span class="sub">Cena del sábado · sin reservas, id pronto</span></span><a href="https://www.google.com/maps/search/?api=1&query=Fin+de+Siecle+restaurant+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
+            <li class="maprow"><span><strong>Bruselas-Midi (parada Flibco)</strong><span class="sub">El bus del día 16, 7:00</span></span><a href="https://www.google.com/maps/search/?api=1&query=Gare+de+Bruxelles-Midi+Flibco+bus+stop" target="_blank" rel="noopener">Abrir ↗</a></li>
           </ul>
         </div>
       </div>
     </article>
-  </div>
-
-  <div class="card">
-    <h3><span class="chip ams">AMS</span> Ámsterdam</h3>
-    <ul>
-      <li class="maprow"><span><strong>Volkshotel</strong><span class="sub">Vuestra base · metro Wibautstraat</span></span><a href="https://www.google.com/maps/search/?api=1&query=Volkshotel+Wibautstraat+150+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Rijksmuseum</strong><span class="sub">Lun 10, 10:00</span></span><a href="https://www.google.com/maps/search/?api=1&query=Rijksmuseum+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Albert Cuypmarkt</strong><span class="sub">De Pijp · stroopwafels de Rudi's</span></span><a href="https://www.google.com/maps/search/?api=1&query=Albert+Cuypmarkt+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Winkel 43</strong><span class="sub">Tarta de manzana · Noordermarkt</span></span><a href="https://www.google.com/maps/search/?api=1&query=Winkel+43+Noordermarkt+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Foodhallen</strong><span class="sub">Cena del lunes</span></span><a href="https://www.google.com/maps/search/?api=1&query=Foodhallen+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Ferry Buiksloterweg</strong><span class="sub">Salida ruta Waterland · gratis</span></span><a href="https://www.google.com/maps/search/?api=1&query=Buiksloterweg+ferry+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Durgerdam</strong><span class="sub">Primera parada de la ruta en bici</span></span><a href="https://www.google.com/maps/search/?api=1&query=Durgerdam" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Puerto de Marken</strong><span class="sub">Comida + barco a Volendam</span></span><a href="https://www.google.com/maps/search/?api=1&query=Marken+haven" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Volendam</strong><span class="sub">Paseo por el dique</span></span><a href="https://www.google.com/maps/search/?api=1&query=Volendam+dijk" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Pllek (NDSM)</strong><span class="sub">Cena en Noord, martes</span></span><a href="https://www.google.com/maps/search/?api=1&query=Pllek+NDSM+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>A'DAM Lookout</strong><span class="sub">Mirador con columpio</span></span><a href="https://www.google.com/maps/search/?api=1&query=A'DAM+Lookout+Amsterdam" target="_blank" rel="noopener">Abrir ↗</a></li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h3><span class="chip fla">ANT</span> Amberes (escala del día 12)</h3>
-    <ul>
-      <li class="maprow"><span><strong>Antwerpen-Centraal</strong><span class="sub">Consignas para las maletas</span></span><a href="https://www.google.com/maps/search/?api=1&query=Antwerpen-Centraal+station" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Catedral de Nuestra Señora</strong><span class="sub">Rubens</span></span><a href="https://www.google.com/maps/search/?api=1&query=Onze-Lieve-Vrouwekathedraal+Antwerpen" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Grote Markt</strong><span class="sub">Fuente de Brabo</span></span><a href="https://www.google.com/maps/search/?api=1&query=Grote+Markt+Antwerpen" target="_blank" rel="noopener">Abrir ↗</a></li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h3><span class="chip fla">GNT</span> Gante</h3>
-    <ul>
-      <li class="maprow"><span><strong>Gent-Sint-Pieters</strong><span class="sub">Estación · tranvía 1 al centro · consignas</span></span><a href="https://www.google.com/maps/search/?api=1&query=Gent-Sint-Pieters+station" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Gravensteen</strong><span class="sub">Castillo · vie 14, 11:15</span></span><a href="https://www.google.com/maps/search/?api=1&query=Gravensteen+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Catedral de San Bavón</strong><span class="sub">Cordero Místico · vie 14, 9:00</span></span><a href="https://www.google.com/maps/search/?api=1&query=Sint-Baafskathedraal+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Graslei</strong><span class="sub">Los muelles · imprescindible de noche</span></span><a href="https://www.google.com/maps/search/?api=1&query=Graslei+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Patershol</strong><span class="sub">Barrio de restaurantes</span></span><a href="https://www.google.com/maps/search/?api=1&query=Patershol+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Balls &amp; Glory</strong><span class="sub">Comida del viernes</span></span><a href="https://www.google.com/maps/search/?api=1&query=Balls+and+Glory+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Dulle Griet</strong><span class="sub">La cerveza del zapato</span></span><a href="https://www.google.com/maps/search/?api=1&query=Dulle+Griet+Vrijdagmarkt+Gent" target="_blank" rel="noopener">Abrir ↗</a></li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h3><span class="chip fla">BRG</span> Brujas</h3>
-    <ul>
-      <li class="maprow"><span><strong>Markt + Belfort</strong><span class="sub">Jue 13, primera hora</span></span><a href="https://www.google.com/maps/search/?api=1&query=Belfort+Markt+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Rozenhoedkaai</strong><span class="sub">LA foto de Brujas</span></span><a href="https://www.google.com/maps/search/?api=1&query=Rozenhoedkaai+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Begijnhof</strong><span class="sub">Con Minnewater al lado</span></span><a href="https://www.google.com/maps/search/?api=1&query=Begijnhof+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>De Halve Maan</strong><span class="sub">Cervecería · tour o patio</span></span><a href="https://www.google.com/maps/search/?api=1&query=Brouwerij+De+Halve+Maan+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Chocolates Dumon</strong><span class="sub">El bueno de verdad</span></span><a href="https://www.google.com/maps/search/?api=1&query=Chocolatier+Dumon+Brugge" target="_blank" rel="noopener">Abrir ↗</a></li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h3><span class="chip bru">BRU</span> Bruselas</h3>
-    <ul>
-      <li class="maprow"><span><strong>Appart'City Gare du Midi</strong><span class="sub">Vuestra base · Rue Rossini 38</span></span><a href="https://www.google.com/maps/search/?api=1&query=Appart'City+Confort+Bruxelles+Centre+Gare+du+Midi+Rue+Rossini+38" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Grand Place</strong><span class="sub">Tapiz de Flores 13–16 ago</span></span><a href="https://www.google.com/maps/search/?api=1&query=Grand+Place+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Manneken Pis</strong><span class="sub">A 3 min de la Grand Place</span></span><a href="https://www.google.com/maps/search/?api=1&query=Manneken+Pis+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Sablon</strong><span class="sub">Ruta del chocolate</span></span><a href="https://www.google.com/maps/search/?api=1&query=Place+du+Grand+Sablon+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Noordzee / Mer du Nord</strong><span class="sub">Marisco de pie · Sainte-Catherine</span></span><a href="https://www.google.com/maps/search/?api=1&query=Noordzee+Mer+du+Nord+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Atomium</strong><span class="sub">Metro 6 → Heysel</span></span><a href="https://www.google.com/maps/search/?api=1&query=Atomium+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Fin de Siècle</strong><span class="sub">Cena del sábado · sin reservas, id pronto</span></span><a href="https://www.google.com/maps/search/?api=1&query=Fin+de+Siecle+restaurant+Bruxelles" target="_blank" rel="noopener">Abrir ↗</a></li>
-      <li class="maprow"><span><strong>Bruselas-Midi (parada Flibco)</strong><span class="sub">El bus del día 16, 7:00</span></span><a href="https://www.google.com/maps/search/?api=1&query=Gare+de+Bruxelles-Midi+Flibco+bus+stop" target="_blank" rel="noopener">Abrir ↗</a></li>
-    </ul>
   </div>
 </section>
 
